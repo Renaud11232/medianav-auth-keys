@@ -1,4 +1,4 @@
-import { ActionIcon, Alert, Box, Code, Grid, Kbd, Text, TextInput, Title, useMantineColorScheme } from "@mantine/core";
+import { ActionIcon, Affix, Alert, Box, Code, Grid, Kbd, Text, TextInput, Title, useMantineColorScheme } from "@mantine/core";
 import { useMask } from "@mantine/hooks";
 import { IconMoonStars, IconSun } from "@tabler/icons-react";
 import { useMemo } from "react";
@@ -49,16 +49,15 @@ export default function Content() {
                     <Text>Please enter a valid pre-code to compute your authentication key.</Text>
                 </Alert>
             )}
-            <ActionIcon onClick={toggleColorScheme}
-                        bottom="1rem"
-                        right="1rem"
-                        pos="absolute"
-                        variant="light"
-                        radius="xl"
-                        color="gray"
-                        size="xl">
-                {colorScheme === "dark" ? <IconSun/> : <IconMoonStars/>}
-            </ActionIcon>
+            <Affix position={{bottom: "1rem", right: "1rem"}}>
+                <ActionIcon onClick={toggleColorScheme}
+                            variant="light"
+                            radius="xl"
+                            color="gray"
+                            size="xl">
+                    {colorScheme === "dark" ? <IconSun/> : <IconMoonStars/>}
+                </ActionIcon>
+            </Affix>
         </>
     )
 }
